@@ -49,8 +49,6 @@ parser.add_argument("--least_samples", type=int, default=5)
 parser.add_argument("--dirichlet_try_cnt", type=int, default=10000)
 
 
-#===============================================MOSAIC==============================
-
 
 def str2bool(v):
     if isinstance(v, bool):
@@ -63,73 +61,7 @@ def str2bool(v):
     raise ValueError(f"Cannot parse boolean value from: {v}")
 
 
-parser.add_argument("--sf_local_epochs", type=int, default=100)
-parser.add_argument("--sf_eval_every", type=int, default=5)
-parser.add_argument("--sf_use_best_ckpt", type=str2bool, default=True)
-
-
-parser.add_argument("--mosaic_server_epochs", type=int, default=200)
-parser.add_argument("--mosaic_server_eval_every", type=int, default=10)
-parser.add_argument("--mosaic_server_use_best_ckpt", type=str2bool, default=True)
-parser.add_argument("--mosaic_server_lr", type=float, default=1e-3)
-parser.add_argument("--mosaic_server_wd", type=float, default=5e-4)
-
-
-parser.add_argument("--mosaic_init_from_experts", type=str2bool, default=True)
-parser.add_argument("--mosaic_pseudo_val_ratio", type=float, default=0.2)
-parser.add_argument("--mosaic_random_seed", type=int, default=0)
-parser.add_argument("--mosaic_edge_per_node", type=int, default=None)
-parser.add_argument("--mosaic_transition_edge_ratio", type=float, default=None)
-parser.add_argument("--mosaic_knn_k", type=int, default=None)
-
-
-parser.add_argument("--mosaic_base_per_class", type=int, default=None)
-parser.add_argument("--mosaic_total_pseudo_nodes", type=int, default=None)
-parser.add_argument("--mosaic_feat_std_scale", type=float, default=1.0)
-
-parser.add_argument("--sf_gate_temp", type=float, default=0.5)
-
-parser.add_argument("--mosaic_kd_coef", type=float, default=1.0)
-parser.add_argument("--mosaic_hard_coef", type=float, default=1.0)
-parser.add_argument("--mosaic_kd_temp", type=float, default=1.5)
-parser.add_argument("--mosaic_ce_beta", type=float, default=1.0)
-
-#===============================================MOSAIC-Ablation==============================
-
-parser.add_argument(
-    "--mosaic_atlas_ablation",
-    type=str,
-    default="none",
-    choices=["none", "no_t", "no_f"]
-)
-
-parser.add_argument(
-    "--mosaic_graph_ablation",
-    type=str,
-    default="none",
-    choices=["none", "transition_only", "knn_only"]
-)
-
-parser.add_argument(
-    "--mosaic_teacher_ablation",
-    type=str,
-    default="none",
-    choices=["none", "uniform_average", "no_structural"]
-)
-
-parser.add_argument(
-    "--mosaic_distill_ablation",
-    type=str,
-    default="full",
-    choices=["full", "no_kd", "no_ce", "equal_kd_ce", "fixed_adaptive_sum"]
-)
-
-parser.add_argument(
-    "--mosaic_fixed_adaptive_sum",
-    type=float,
-    default=1.0
-)
-
+#----------------------GHOST----------------------------------
 
 #----------------------Cora----------------------------------
 parser.add_argument("--lambda_d", type=float, default=0.5)
@@ -151,21 +83,28 @@ parser.add_argument("--lambda_f", type=float, default=1)
 parser.add_argument("--lambda_r", type=float, default=1.0)
 parser.add_argument("--lambda_n", type=float, default=0.5)'''
 
-#----------------------Pubmed----------------------------------
-'''parser.add_argument("--lambda_d", type=float, default=0.01)
-parser.add_argument("--lambda_f", type=float, default=0.5)
-parser.add_argument("--lambda_r", type=float, default=1.0)
-parser.add_argument("--lambda_n", type=float, default=1.0)'''
-
-#----------------------Photo----------------------------------
-'''parser.add_argument("--lambda_d", type=float, default=0.1)
-parser.add_argument("--lambda_f", type=float, default=0.1)
-parser.add_argument("--lambda_r", type=float, default=0.5)
-parser.add_argument("--lambda_n", type=float, default=0.5)'''
 
 #----------------------OGBN-Arxiv----------------------------------
 '''parser.add_argument("--lambda_d", type=float, default=0.5)
 parser.add_argument("--lambda_f", type=float, default=0.2)
+parser.add_argument("--lambda_r", type=float, default=1.0)
+parser.add_argument("--lambda_n", type=float, default=1.0)'''
+
+#----------------------Actor----------------------------------
+'''parser.add_argument("--lambda_d", type=float, default=0.01)
+parser.add_argument("--lambda_f", type=float, default=1)
+parser.add_argument("--lambda_r", type=float, default=1.0)
+parser.add_argument("--lambda_n", type=float, default=0.5)'''
+
+#----------------------Roman-Empire----------------------------------
+'''parser.add_argument("--lambda_d", type=float, default=0.01)
+parser.add_argument("--lambda_f", type=float, default=1)
+parser.add_argument("--lambda_r", type=float, default=1.0)
+parser.add_argument("--lambda_n", type=float, default=0.5)'''
+
+#----------------------Coauthor CS----------------------------------
+'''parser.add_argument("--lambda_d", type=float, default=0.01)
+parser.add_argument("--lambda_f", type=float, default=0.5)
 parser.add_argument("--lambda_r", type=float, default=1.0)
 parser.add_argument("--lambda_n", type=float, default=1.0)'''
 
@@ -273,28 +212,6 @@ parser.add_argument("--fedsd2c_log_every", type=int, default=10)
 
 
 
-'''# BWPA descriptor
-parser.add_argument("--bwpa_beta", type=float, default=1.0)
-parser.add_argument("--bwpa_eps", type=float, default=1e-3)
-
-# Bures barycenter
-parser.add_argument("--bwpa_bary_iters", type=int, default=40)
-parser.add_argument("--bwpa_leave_one_out_weights", type=bool, default=True)
-
-# Geometry-based weighting
-parser.add_argument("--bwpa_weight_gamma", type=float, default=0.50)
-parser.add_argument("--bwpa_min_class_support", type=float, default=0.05)
-parser.add_argument("--bwpa_weight_temp", type=float, default=1.5)
-parser.add_argument("--bwpa_geom_margin_coef", type=float, default=1.00)
-parser.add_argument("--bwpa_logit_clip", type=float, default=20.0)
-parser.add_argument("--bwpa_weight_floor", type=float, default=0.02)
-parser.add_argument("--bwpa_classwise_blend", type=float, default=0.80)
-
-# Logging
-parser.add_argument("--bwpa_verbose", type=bool, default=True)
-
-parser.add_argument("--bwpa_geometry", type=str, default="bures", choices=["bures", "euclidean"])'''
-
 
 
 parser.add_argument(
@@ -307,7 +224,6 @@ parser.add_argument(
         "support_only",
         "diffusion_only",
         "global_cdra",
-        "flobal_cdra",  # Accepted typo alias for global_cdra
         "cdra_without_loo",
         "full",
     ],
