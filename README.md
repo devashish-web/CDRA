@@ -92,7 +92,7 @@ For all other datasets, the default `f_scale` value is used.
 
 For the GHOST baseline, dataset-specific arguments can be configured in the `args.py` file. Please comment or uncomment the relevant settings according to the dataset being used.
 
-We follow the hyperparameter settings reported in the official GHOST paper. Specifically, the `--f_scale` argument is changed only for the Amz-Photo and OGBN-Arxiv datasets:
+We follow the hyperparameter settings reported in the official GHOST paper. Specifically, the `--f_scale` argument is changed only for the OGBN-Arxiv dataset:
 
 ```bash
 
