@@ -22,7 +22,7 @@ The `--fed_algorithm` argument can be changed to run other baseline methods. The
 
 The `--dataset` argument can also be changed depending on the dataset. For example, the command above runs MOSAIC on the Cora dataset.
 
-The reported results in the paper are obtained using five random seeds:
+The reported results in the paper are obtained using three random seeds:
 
 ```bash
 --seed 0
