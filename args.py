@@ -270,5 +270,72 @@ parser.add_argument("--fedsd2c_ce_weight", type=float, default=1.0)
 parser.add_argument("--fedsd2c_log_every", type=int, default=10)
 
 
+
+
+
+'''# BWPA descriptor
+parser.add_argument("--bwpa_beta", type=float, default=1.0)
+parser.add_argument("--bwpa_eps", type=float, default=1e-3)
+
+# Bures barycenter
+parser.add_argument("--bwpa_bary_iters", type=int, default=40)
+parser.add_argument("--bwpa_leave_one_out_weights", type=bool, default=True)
+
+# Geometry-based weighting
+parser.add_argument("--bwpa_weight_gamma", type=float, default=0.50)
+parser.add_argument("--bwpa_min_class_support", type=float, default=0.05)
+parser.add_argument("--bwpa_weight_temp", type=float, default=1.5)
+parser.add_argument("--bwpa_geom_margin_coef", type=float, default=1.00)
+parser.add_argument("--bwpa_logit_clip", type=float, default=20.0)
+parser.add_argument("--bwpa_weight_floor", type=float, default=0.02)
+parser.add_argument("--bwpa_classwise_blend", type=float, default=0.80)
+
+# Logging
+parser.add_argument("--bwpa_verbose", type=bool, default=True)
+
+parser.add_argument("--bwpa_geometry", type=str, default="bures", choices=["bures", "euclidean"])'''
+
+
+
+parser.add_argument(
+    "--cdra_ablation",
+    type=str,
+    default="full",
+    choices=[
+        "uniform",
+        "size_only",
+        "support_only",
+        "diffusion_only",
+        "global_cdra",
+        "flobal_cdra",  # Accepted typo alias for global_cdra
+        "cdra_without_loo",
+        "full",
+    ],
+)
+
+parser.add_argument("--cdra_diffusion_hops", type=int, default=3)
+parser.add_argument("--cdra_min_upload_support", type=int, default=1)
+parser.add_argument("--cdra_leave_one_out", type=str2bool, default=True)
+
+parser.add_argument("--cdra_diffusion_temp", type=float, default=1.5)
+parser.add_argument("--cdra_diffusion_margin_coef", type=float, default=1.0)
+parser.add_argument(
+    "--cdra_margin_normalization",
+    type=str,
+    default="median_abs",
+    choices=["none", "median_abs", "q90_abs", "std"],
+)
+parser.add_argument("--cdra_logit_clip", type=float, default=20.0)
+
+parser.add_argument("--cdra_support_gamma", type=float, default=0.5)
+parser.add_argument("--cdra_min_support_floor", type=float, default=0.05)
+parser.add_argument("--cdra_use_size_prior", type=str2bool, default=True)
+parser.add_argument("--cdra_use_support_prior", type=str2bool, default=True)
+
+parser.add_argument("--cdra_global_temp", type=float, default=1.5)
+parser.add_argument("--cdra_weight_floor", type=float, default=0.02)
+parser.add_argument("--cdra_classwise_blend", type=float, default=0.80)
+parser.add_argument("--cdra_verbose", type=str2bool, default=True)
+
 args = parser.parse_args()
 

@@ -122,6 +122,7 @@ def load_dataset(train_val_test_split, root_dir, dataset_name):
         splits_lst = [rand_train_test_idx(data.y, train_prop=train_prop, valid_prop=valid_prop, test_prop=test_prop)
                       for _ in range(num_masks)]
         data.train_mask, data.val_mask, data.test_mask = index_to_mask(splits_lst, data.num_nodes)
+        print(data)
 
     elif dataset_name in ['squirrel', 'chameleon']:
         preProcDs = WikipediaNetwork(root=root_dir, name=dataset_name, geom_gcn_preprocess=True,
@@ -232,6 +233,7 @@ def load_dataset(train_val_test_split, root_dir, dataset_name):
         splits_lst = [rand_train_test_idx(data.y, train_prop=train_prop, valid_prop=valid_prop, test_prop=test_prop)
                       for _ in range(num_masks)]
         data.train_mask, data.val_mask, data.test_mask = index_to_mask(splits_lst, data.num_nodes)
+        print(data)
 
     return data
 

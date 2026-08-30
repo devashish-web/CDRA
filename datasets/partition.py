@@ -4,6 +4,7 @@ from sklearn.preprocessing import LabelEncoder
 import numpy as np
 import torch
 from torch_geometric.data import Data
+import matplotlib.pyplot as plt
 
 
 
@@ -284,5 +285,14 @@ def dirichlet_partitioner(data, num_clients, alpha, least_samples, dirichlet_try
     plt.show()
 
     return client_indices
+
+  
+
+
+    
+
+    
+
+
 
 
