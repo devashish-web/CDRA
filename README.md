@@ -120,7 +120,6 @@ parser.add_argument(
         "support_only",
         "diffusion_only",
         "global_cdra",
-        "flobal_cdra",  # Accepted typo alias for global_cdra
         "cdra_without_loo",
         "full",
     ],
