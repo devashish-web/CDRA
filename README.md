@@ -15,7 +15,7 @@ The experiments in this repository were run with the following environment:
 To reproduce the reported results, run:
 
 ```bash
-python main.py --fed_algorithm MOSAIC --dataset cora --seed 0
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0
 ```
 
 The `--fed_algorithm` argument can be changed to run other baseline methods. The available algorithms are implemented in the `algorithm/` folder.
@@ -28,18 +28,14 @@ The reported results in the paper are obtained using five random seeds:
 --seed 0
 --seed 1
 --seed 2
---seed 3
---seed 4
 ```
 
-For example, to run MOSAIC on Cora with all five seeds:
+For example, to run MOSAIC on Cora with all three seeds:
 
 ```bash
 python main.py --fed_algorithm MOSAIC --dataset cora --seed 0
 python main.py --fed_algorithm MOSAIC --dataset cora --seed 1
 python main.py --fed_algorithm MOSAIC --dataset cora --seed 2
-python main.py --fed_algorithm MOSAIC --dataset cora --seed 3
-python main.py --fed_algorithm MOSAIC --dataset cora --seed 4
 ```
 
 ## Running Baselines
@@ -63,26 +59,28 @@ parser.add_argument("--lambda_f", type=float, default=0.1)
 parser.add_argument("--lambda_d", type=float, default=0.01)
 parser.add_argument("--lambda_f", type=float, default=0.1)
 
-# ----------------- Photo -----------------
-parser.add_argument("--lambda_d", type=float, default=0.05)
-parser.add_argument("--lambda_f", type=float, default=1.0)
+# ----------------- Actor -----------------
+parser.add_argument("--lambda_d", type=float, default=0.5)
+parser.add_argument("--lambda_f", type=float, default=0.2)
 
-# ----------------- Pubmed -----------------
-parser.add_argument("--lambda_d", type=float, default=0.05)
-parser.add_argument("--lambda_f", type=float, default=0.1)
+# ----------------- Roman-Empire -----------------
+parser.add_argument("--lambda_d", type=float, default=0.5)
+parser.add_argument("--lambda_f", type=float, default=0.2)
 
 # ----------------- OGBN-Arxiv -----------------
 parser.add_argument("--lambda_d", type=float, default=0.5)
+parser.add_argument("--lambda_f", type=float, default=0.1)
+
+# ----------------- Coauthor CS -----------------
+parser.add_argument("--lambda_d", type=float, default=0.03)
 parser.add_argument("--lambda_f", type=float, default=0.1)
 ```
 
 Please comment or uncomment the corresponding values according to the dataset being used.
 
-For the OASIS baseline, we follow the settings reported in the official OASIS paper. In particular, the `--f_scale` argument is changed only for the Amz-Photo and OGBN-Arxiv datasets.
+For the OASIS baseline, we follow the settings reported in the official OASIS paper. In particular, the `--f_scale` argument is changed only for the OGBN-Arxiv dataset.
 
 ```bash
-# Amz-Photo
-python main.py --fed_algorithm OASIS --dataset photo --seed 0 --f_scale 1e-5
 
 # OGBN-Arxiv
 python main.py --fed_algorithm OASIS --dataset ogbn-arxiv --seed 0 --f_scale 1e-7
@@ -97,8 +95,6 @@ For the GHOST baseline, dataset-specific arguments can be configured in the `arg
 We follow the hyperparameter settings reported in the official GHOST paper. Specifically, the `--f_scale` argument is changed only for the Amz-Photo and OGBN-Arxiv datasets:
 
 ```bash
-# Amz-Photo
-python main.py --fed_algorithm GHOST --dataset photo --seed 0 --f_scale 1e-4
 
 # OGBN-Arxiv
 python main.py --fed_algorithm GHOST --dataset ogbn-arxiv --seed 0 --f_scale 1e-7
@@ -106,115 +102,34 @@ python main.py --fed_algorithm GHOST --dataset ogbn-arxiv --seed 0 --f_scale 1e-
 
 ## Running Ablation Studies
 
-To run the MOSAIC ablation study, use:
+To run the CDRA ablation study, use:
 
 ```bash
-python main.py --fed_algorithm Ablation --dataset cora --seed 0
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --cdra_ablation full --seed 0
 ```
 
 The following ablation options are available.
-
-### Atlas Ablation
-
 ```python
 parser.add_argument(
-    "--mosaic_atlas_ablation",
-    type=str,
-    default="none",
-    choices=["none", "no_t"]
-)
-```
-
-Example:
-
-```bash
-python main.py --fed_algorithm Ablation --dataset cora --seed 0 --mosaic_atlas_ablation no_t
-```
-
-### Graph Ablation
-
-```python
-parser.add_argument(
-    "--mosaic_graph_ablation",
-    type=str,
-    default="none",
-    choices=["none", "transition_only", "knn_only"]
-)
-```
-
-Examples:
-
-```bash
-python main.py --fed_algorithm Ablation --dataset cora --seed 0 --mosaic_graph_ablation transition_only
-python main.py --fed_algorithm Ablation --dataset cora --seed 0 --mosaic_graph_ablation knn_only
-```
-
-### Teacher Ablation
-
-```python
-parser.add_argument(
-    "--mosaic_teacher_ablation",
-    type=str,
-    default="none",
-    choices=["none", "uniform_average"]
-)
-```
-
-Example:
-
-```bash
-python main.py --fed_algorithm Ablation --dataset cora --seed 0 --mosaic_teacher_ablation uniform_average
-```
-
-### Distillation Ablation
-
-```python
-parser.add_argument(
-    "--mosaic_distill_ablation",
+    "--cdra_ablation",
     type=str,
     default="full",
-    choices=["full", "no_kd", "no_ce"]
+    choices=[
+        "uniform",
+        "size_only",
+        "support_only",
+        "diffusion_only",
+        "global_cdra",
+        "flobal_cdra",  # Accepted typo alias for global_cdra
+        "cdra_without_loo",
+        "full",
+    ],
 )
-```
-
-Examples:
-
-```bash
-python main.py --fed_algorithm Ablation --dataset cora --seed 0 --mosaic_distill_ablation no_kd
-python main.py --fed_algorithm Ablation --dataset cora --seed 0 --mosaic_distill_ablation no_ce
-```
-
-Each ablation setting should also be run using the following seeds:
-
-```bash
---seed 0
---seed 1
---seed 2
---seed 3
---seed 4
-```
-
-## Running Non-Adaptive MOSAIC
-
-To run Non-Adaptive MOSAIC, use:
-
-```bash
-python main.py --fed_algorithm Non_Adaptive_MOSAIC --dataset cora --seed 0
-```
-
-For example, to run Non-Adaptive MOSAIC on Cora with all five seeds:
-
-```bash
-python main.py --fed_algorithm Non_Adaptive_MOSAIC --dataset cora --seed 0
-python main.py --fed_algorithm Non_Adaptive_MOSAIC --dataset cora --seed 1
-python main.py --fed_algorithm Non_Adaptive_MOSAIC --dataset cora --seed 2
-python main.py --fed_algorithm Non_Adaptive_MOSAIC --dataset cora --seed 3
-python main.py --fed_algorithm Non_Adaptive_MOSAIC --dataset cora --seed 4
 ```
 
 ## Notes
 
 - Change `--dataset cora` to run experiments on another dataset.
-- Change `--fed_algorithm MOSAIC` to run another baseline implemented in the `algorithm/` folder.
-- All reported results should be reproduced using seeds `0, 1, 2, 3, 4`.
+- Change `--fed_algorithm CDRA` to run another baseline implemented in the `algorithm/` folder.
+- All reported results should be reproduced using seeds `0, 1, 2`.
 - For OASIS and GHOST, dataset-specific hyperparameters should be selected by commenting or uncommenting the corresponding settings in their configuration files.
