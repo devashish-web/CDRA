@@ -33,9 +33,9 @@ The reported results in the paper are obtained using three random seeds:
 For example, to run CDRA on Cora with all three seeds:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --seed 0
-python main.py --fed_algorithm CDRA --dataset cora --seed 1
-python main.py --fed_algorithm CDRA --dataset cora --seed 2
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 1
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 2
 ```
 
 ## Running Baselines
