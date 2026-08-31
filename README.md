@@ -30,7 +30,7 @@ The reported results in the paper are obtained using three random seeds:
 --seed 2
 ```
 
-For example, to run MOSAIC on Cora with all three seeds:
+For example, to run CDRA on Cora with all three seeds:
 
 ```bash
 python main.py --fed_algorithm MOSAIC --dataset cora --seed 0
