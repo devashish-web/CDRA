@@ -20,7 +20,7 @@ python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 
 
 The `--fed_algorithm` argument can be changed to run other baseline methods. The available algorithms are implemented in the `algorithm/` folder.
 
-The `--dataset` argument can also be changed depending on the dataset. For example, the command above runs MOSAIC on the Cora dataset.
+The `--dataset` argument can also be changed depending on the dataset. For example, the command above runs CDRA on the Cora dataset.
 
 The reported results in the paper are obtained using three random seeds:
 
@@ -33,9 +33,9 @@ The reported results in the paper are obtained using three random seeds:
 For example, to run CDRA on Cora with all three seeds:
 
 ```bash
-python main.py --fed_algorithm MOSAIC --dataset cora --seed 0
-python main.py --fed_algorithm MOSAIC --dataset cora --seed 1
-python main.py --fed_algorithm MOSAIC --dataset cora --seed 2
+python main.py --fed_algorithm CDRA --dataset cora --seed 0
+python main.py --fed_algorithm CDRA --dataset cora --seed 1
+python main.py --fed_algorithm CDRA --dataset cora --seed 2
 ```
 
 ## Running Baselines
