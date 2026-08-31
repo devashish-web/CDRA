@@ -125,24 +125,6 @@ parser.add_argument("--feddyn_alpha", type=float, default=1.0)
 parser.add_argument("--fedprox_mu", type=float, default=0.01)
 
 
-#----------------------FedFisher----------------------------------
-
-parser.add_argument("--fedfisher_local_epochs", type=int, default=100)
-parser.add_argument("--fedfisher_lr", type=float, default=0.005)
-parser.add_argument("--fedfisher_momentum", type=float, default=0.9)
-parser.add_argument("--fedfisher_weight_decay", type=float, default=4e-4)
-
-parser.add_argument("--fedfisher_fisher_batch_size", type=int, default=256)
-
-parser.add_argument("--fedfisher_server_eta", type=float, default=0.01)
-parser.add_argument("--fedfisher_server_T", type=int, default=2000)
-parser.add_argument("--fedfisher_server_beta1", type=float, default=0.9)
-parser.add_argument("--fedfisher_server_beta2", type=float, default=0.99)
-parser.add_argument("--fedfisher_server_eps", type=float, default=0.01)
-parser.add_argument("--fedfisher_server_eval_every", type=int, default=100)
-
-parser.add_argument("--fedfisher_quant_bits", type=int, default=15)
-
 
 #----------------------FedGTA----------------------------------
 
