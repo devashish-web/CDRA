@@ -15,7 +15,7 @@ The experiments in this repository were run with the following environment:
 To reproduce the reported results, run:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0 --dirichlet_alpha 0.01
 ```
 
 The `--fed_algorithm` argument can be changed to run other baseline methods. The available algorithms are implemented in the `algorithm/` folder.
@@ -33,9 +33,9 @@ The reported results in the paper are obtained using three random seeds:
 For example, to run CDRA on Cora with all three seeds:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 1
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 2
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0 --dirichlet_alpha 0.01
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 1 --dirichlet_alpha 0.01
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 2 --dirichlet_alpha 0.01
 ```
 
 ## Running Baselines
@@ -83,7 +83,7 @@ For the OASIS baseline, we follow the settings reported in the official OASIS pa
 ```bash
 
 # OGBN-Arxiv
-python main.py --fed_algorithm OASIS --dataset ogbn-arxiv --seed 0 --f_scale 1e-7
+python main.py --fed_algorithm OASIS --dataset ogbn-arxiv --seed 0 --f_scale 1e-7 --dirichlet_alpha 0.01
 ```
 
 For all other datasets, the default `f_scale` value is used.
@@ -97,7 +97,7 @@ We follow the hyperparameter settings reported in the official GHOST paper. Spec
 ```bash
 
 # OGBN-Arxiv
-python main.py --fed_algorithm GHOST --dataset ogbn-arxiv --seed 0 --f_scale 1e-7
+python main.py --fed_algorithm GHOST --dataset ogbn-arxiv --seed 0 --f_scale 1e-7 --dirichlet_alpha 0.01
 ```
 
 ## Running Ablation Studies
@@ -105,7 +105,7 @@ python main.py --fed_algorithm GHOST --dataset ogbn-arxiv --seed 0 --f_scale 1e-
 To run the CDRA ablation study, use:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --cdra_ablation full --seed 0
+python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --cdra_ablation full --seed 0 --dirichlet_alpha 0.01
 ```
 
 The following ablation options are available.
